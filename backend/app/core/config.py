@@ -9,8 +9,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    bot_token: str = Field(validation_alias="BOT_TOKEN")
-    database_url: str = Field(validation_alias="DATABASE_URL")
+    bot_token: str = Field(default="123456:placeholder-token", validation_alias="BOT_TOKEN")
+    database_url: str = Field(default="postgresql+asyncpg://postgres:postgres@localhost:5432/postgres", validation_alias="DATABASE_URL")
     admin_ids: str = Field(default="", validation_alias="ADMIN_IDS")
     admin_usernames: str = Field(default="", validation_alias="ADMIN_USERNAMES")
     message_encryption_key: str | None = Field(default=None, validation_alias="MESSAGE_ENCRYPTION_KEY")
