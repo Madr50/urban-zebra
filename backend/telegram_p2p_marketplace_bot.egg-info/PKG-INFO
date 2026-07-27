@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: telegram-p2p-marketplace-bot
+Version: 0.1.0
+Summary: Enterprise-grade Telegram P2P marketplace bot with anonymous escrow chat
+Requires-Python: >=3.11
+Requires-Dist: aiogram<4.0.0,>=3.10.0
+Requires-Dist: SQLAlchemy<3.0.0,>=2.0.30
+Requires-Dist: asyncpg<1.0.0,>=0.29.0
+Requires-Dist: pydantic-settings<3.0.0,>=2.3.0
+Requires-Dist: python-dotenv<2.0.0,>=1.0.1
+Requires-Dist: cryptography<44.0.0,>=42.0.0

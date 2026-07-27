@@ -1,0 +1,6 @@
+aiogram<4.0.0,>=3.10.0
+SQLAlchemy<3.0.0,>=2.0.30
+asyncpg<1.0.0,>=0.29.0
+pydantic-settings<3.0.0,>=2.3.0
+python-dotenv<2.0.0,>=1.0.1
+cryptography<44.0.0,>=42.0.0
