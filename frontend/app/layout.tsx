@@ -5,7 +5,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import TelegramBootstrap from "./telegram-bootstrap";
 
-const inter = Inter({ subsets: ["latin", "cyrillic", "arabic"], variable: "--font-inter" });
+const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata = {
