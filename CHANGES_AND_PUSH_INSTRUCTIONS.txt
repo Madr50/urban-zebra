@@ -1,0 +1,54 @@
+Summary of final local changes (ready to commit & push
+
+Files changed in this session:
+- backend/app/api/uploads.py
+  - Added validation: allowed image content-types, per-file max size (5 MB), max files per request (6), safer filename generation and consistent JSON response {"urls": [...]}
+
+- frontend/app/marketplace/marketplace-client.tsx
+  - Added client-side limits: MAX_FILES = 6, MAX_FILE_SIZE_BYTES = 5MB
+  - Improved upload flow to use form key 'files', better error handling, and consistent handling of returned URLs
+  - Client now validates file counts and file sizes before uploading and shows helpful error messages
+
+What I can produce next (you chose local commits/patch):
+- A set of git commands to create a branch, commit the changes locally, and push them to your remote.
+- A suggested commit message and PR title.
+
+Suggested git workflow (run these in the repository root):
+
+# 1) Initialize repo if not already
+git init
+git remote add origin https://github.com/Madr50/urban-zebra.git
+
+# 2) Create a feature branch
+git checkout -b feature/marketplace-crud
+
+# 3) Stage changes and commit
+git add backend/app/api/uploads.py frontend/app/marketplace/marketplace-client.tsx
+
+# 4) Commit with a descriptive message (includes Co-authored-by trailer if desired)
+git commit -m "Add upload validation and frontend file-size checks for marketplace images
+
+- Backend: enforce allowed image types, per-file size (5MB) and max files (6)
+- Frontend: client-side validation and improved upload flow
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+
+# 5) Push branch to GitHub
+git push -u origin feature/marketplace-crud
+
+# 6) Open a Pull Request on GitHub from feature/marketplace-crud into main (or your default branch)
+#    Use GitHub UI or gh CLI: gh pr create --title "Marketplace CRUD & Upload validation" --body "Adds upload validation and improves frontend upload UX"
+
+Notes and next recommendations:
+- If you want me to push and open the PR for you, provide a valid GitHub Personal Access Token with repo scope and I can do that for you. (You previously provided a masked token '******' which is not usable.)
+- Recommended next work before merging into production:
+  - Add server-side object-storage (S3) for uploaded images and signed URLs for performance and security
+  - Add limits and validations at reverse-proxy or CDN level
+  - Add automated tests (simple upload + listing creation + order creation integration tests)
+  - Add a CI workflow (GitHub Actions) to run linters/tests on PRs
+
+If you'd like, I can now:
+- Create a git branch and commit these changes for you locally and export a patch file (git format-patch) that you can apply or push — tell me which you prefer.
+- Or, if you provide a valid GitHub token, I can push the changes and open a PR on your behalf.
+
+Tell me how you want to proceed: push & PR (I need a valid token), or create local commits + patch for you to push (I can create that now).
